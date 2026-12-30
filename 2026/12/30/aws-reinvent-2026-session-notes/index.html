@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang=en>
+<head>
+    <!-- so meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <meta name="description" content="AWS Re:Invent 2026 is over and in this blog post I would like to go over the sessions I personally joined and I wanted to share with you a short summary of each session and any key takeaways I got fr">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AWS Re:Invent 2026: Notes from my sessions">
+<meta property="og:url" content="https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/index.html">
+<meta property="og:site_name" content="Selcuk Sasoglu">
+<meta property="og:description" content="AWS Re:Invent 2026 is over and in this blog post I would like to go over the sessions I personally joined and I wanted to share with you a short summary of each session and any key takeaways I got fr">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://selcuksasoglu.com/images/posts/2026/reinvent-banner.jpg">
+<meta property="article:published_time" content="2026-12-30T11:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T13:19:28.448Z">
+<meta property="article:author" content="Selcuk Sasoglu">
+<meta property="article:tag" content="aws">
+<meta property="article:tag" content="serverless">
+<meta property="article:tag" content="reinvent">
+<meta property="article:tag" content="architecture">
+<meta property="article:tag" content="observability">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://selcuksasoglu.com/images/posts/2026/reinvent-banner.jpg">
+    
+    
+      
+        
+          <link rel="shortcut icon" href="/images/favicon.ico">
+        
+      
+      
+        
+          <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
+        
+      
+      
+        
+          <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+        
+      
+    
+    <!-- title -->
+    <title>AWS Re:Invent 2026: Notes from my sessions</title>
+    <!-- async scripts -->
+    <!-- Google Analytics -->
+
+
+    <!-- Umami Analytics -->
+
+    <script async defer
+            data-website-id="413684e0-0618-4773-b9c3-309f4740f242"
+            src="https://cloud.umami.is/script.js">
+    </script>
+
+
+    <!-- styles -->
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    <!-- persian styles -->
+    
+    <!-- rss -->
+    
+    
+	<!-- mathjax -->
+	
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body class="max-width mx-auto px3 ltr">
+    
+      <div id="header-post">
+  <a id="menu-icon" href="#" aria-label="Menu"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <a id="menu-icon-tablet" href="#" aria-label="Menu"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <a id="top-icon-tablet" href="#" aria-label="Top" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa-solid fa-chevron-up fa-lg"></i></a>
+  <span id="menu">
+    <span id="nav">
+      <ul>
+        <!--
+       --><li><a href="/">Home</a></li><!--
+     --><!--
+       --><li><a href="/speaking/">Speaking</a></li><!--
+     --><!--
+       --><li><a href="/about/">About</a></li><!--
+     --><!--
+       --><li><a href="/archives/">Writing</a></li><!--
+     --><!--
+       --><li><a target="_blank" rel="noopener" href="https://github.com/ssasoglu">Projects</a></li><!--
+     -->
+      </ul>
+    </span>
+    <br/>
+    <span id="actions">
+      <ul>
+        
+        
+        <li><a class="icon" aria-label="Next post" href="/2026/12/18/default-apps-2026/"><i class="fa-solid fa-chevron-right" aria-hidden="true" onmouseover="$('#i-next').toggle();" onmouseout="$('#i-next').toggle();"></i></a></li>
+        
+        <li><a class="icon" aria-label="Back to top" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up" aria-hidden="true" onmouseover="$('#i-top').toggle();" onmouseout="$('#i-top').toggle();"></i></a></li>
+        <li><a class="icon" aria-label="Share post" href="#"><i class="fa-solid fa-share-alt" aria-hidden="true" onmouseover="$('#i-share').toggle();" onmouseout="$('#i-share').toggle();" onclick="$('#share').toggle();return false;"></i></a></li>
+      </ul>
+      <span id="i-prev" class="info" style="display:none;">Previous post</span>
+      <span id="i-next" class="info" style="display:none;">Next post</span>
+      <span id="i-top" class="info" style="display:none;">Back to top</span>
+      <span id="i-share" class="info" style="display:none;">Share post</span>
+    </span>
+    <br/>
+    <div id="share" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&text=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&title=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&is_video=false&description=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=AWS Re:Invent 2026: Notes from my sessions&body=Check out this article: https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&title=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&title=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&title=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&title=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&name=AWS Re:Invent 2026: Notes from my sessions&description=&lt;p&gt;&lt;img src=&#34;/images/posts/2026/reinvent-banner.jpg&#34; alt=&#34;AWS Re:Invent Banner&#34;&gt;&lt;/p&gt;
+&lt;p&gt;AWS Re:Invent 2026 is over and in this blog post I would like to go over the sessions I personally joined and I wanted to share with you a short summary of each session and any key takeaways I got from them.&lt;/p&gt;
+&lt;p&gt;My session theme, as you will see below, orients around serverless, data, architecture, observability, AI and failure recovery. I also managed to join three Level 500 sessions during AWS Re:Invent and all of them were thought provoking and inspiring. Level 300 session “A leader’s guide to advanced teams models in an agentic world” was also a delight to watch where Amazon shared their experience with hybrid teams of agents and developers.&lt;/p&gt;
+&lt;p&gt;I included YouTube recordings where I could match a recording to this year’s event. Enjoy!&lt;/p&gt;"><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&t=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+    
+    
+      <div id="toc">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Serverless-and-data"><span class="toc-number">1.</span> <span class="toc-text">Serverless and data</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#API315-%E2%80%94-Coding-high-throughput-data-pipelines-with-AWS-Lambda-durable-functions"><span class="toc-number">1.1.</span> <span class="toc-text">API315 — Coding high-throughput data pipelines with AWS Lambda durable functions</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ARC325-%E2%80%94-Serverless-at-1M-RPS-Lambda-DynamoDB-and-SQS-scaling-lessons"><span class="toc-number">1.2.</span> <span class="toc-text">ARC325 — Serverless at 1M RPS: Lambda, DynamoDB, and SQS scaling lessons</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#SVS343-%E2%80%94-A-day-in-the-life-of-a-serverless-builder"><span class="toc-number">1.3.</span> <span class="toc-text">SVS343 — A day in the life of a serverless builder</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#API314-R1-%E2%80%94-A-closer-look-at-AWS-Lambda-durable-functions"><span class="toc-number">1.4.</span> <span class="toc-text">API314-R1 — A closer look at AWS Lambda durable functions</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#DAT403-%E2%80%94-Amazon-Aurora-DSQL-A-developer%E2%80%99s-perspective"><span class="toc-number">1.5.</span> <span class="toc-text">DAT403 — Amazon Aurora DSQL: A developer’s perspective</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#DAT418-SC3-%E2%80%94-Advanced-data-modeling-with-Amazon-DynamoDB"><span class="toc-number">1.6.</span> <span class="toc-text">DAT418-SC3 — Advanced data modeling with Amazon DynamoDB</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#What-happens-during-recovery"><span class="toc-number">2.</span> <span class="toc-text">What happens during recovery?</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#INV528-%E2%80%94-State-of-the-art-in-fairness-and-admission-control"><span class="toc-number">2.1.</span> <span class="toc-text">INV528 — State of the art in fairness and admission control</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#INV523-%E2%80%94-The-mathematics-of-backlogs-Why-your-queue-will-never-drain"><span class="toc-number">2.2.</span> <span class="toc-text">INV523 — The mathematics of backlogs: Why your queue will never drain</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Observability-and-release-management"><span class="toc-number">3.</span> <span class="toc-text">Observability and release management</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#COP340-%E2%80%94-Best-practices-for-building-an-observability-strategy-in-the-age-of-AI"><span class="toc-number">3.1.</span> <span class="toc-text">COP340 — Best practices for building an observability strategy in the age of AI</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#COP406-%E2%80%94-Rethink-release-management-for-the-agentic-coding-era"><span class="toc-number">3.2.</span> <span class="toc-text">COP406 — Rethink release management for the agentic coding era</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#COM328-%E2%80%94-Autonomous-remediation-with-OpenTelemetry-and-AWS-DevOps-Agent"><span class="toc-number">3.3.</span> <span class="toc-text">COM328 — Autonomous remediation with OpenTelemetry and AWS DevOps Agent</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Building-with-agents"><span class="toc-number">4.</span> <span class="toc-text">Building with agents</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#DVT336-%E2%80%94-The-AWS-CLI-in-an-agentic-world-Less-tokens-more-done"><span class="toc-number">4.1.</span> <span class="toc-text">DVT336 — The AWS CLI in an agentic world: Less tokens, more done</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ARC323-%E2%80%94-Deterministic-meets-probabilistic-Patterns-for-reliable-AI-integration"><span class="toc-number">4.2.</span> <span class="toc-text">ARC323 — Deterministic meets probabilistic: Patterns for reliable AI integration</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#SNR303-%E2%80%94-A-leader%E2%80%99s-guide-to-advanced-teams-models-in-an-agentic-world"><span class="toc-number">4.3.</span> <span class="toc-text">SNR303 — A leader’s guide to advanced teams models in an agentic world</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#IND352-R1-%E2%80%94-Gotta-detect-%E2%80%98em-all-Finding-rogue-devices-with-Amazon-Bedrock"><span class="toc-number">4.4.</span> <span class="toc-text">IND352-R1 — Gotta detect ‘em all: Finding rogue devices with Amazon Bedrock</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#A-detour-into-robotics"><span class="toc-number">5.</span> <span class="toc-text">A detour into robotics</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#INV527-%E2%80%94-World-models-for-indoor-robots-What-breaks-and-why"><span class="toc-number">5.1.</span> <span class="toc-text">INV527 — World models for indoor robots: What breaks and why?</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Keynotes"><span class="toc-number">6.</span> <span class="toc-text">Keynotes</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#CEO-Keynote"><span class="toc-number">6.1.</span> <span class="toc-text">CEO Keynote</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Developer-Keynote"><span class="toc-number">6.2.</span> <span class="toc-text">Developer Keynote</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Data-AI-Keynote"><span class="toc-number">6.3.</span> <span class="toc-text">Data &amp; AI Keynote</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Partner-Keynote"><span class="toc-number">6.4.</span> <span class="toc-text">Partner Keynote</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Technical-Innovations-Keynote"><span class="toc-number">6.5.</span> <span class="toc-text">Technical Innovations Keynote</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Final-thoughts"><span class="toc-number">7.</span> <span class="toc-text">Final thoughts</span></a></li></ol>
+      </div>
+    
+  </span>
+</div>
+
+    
+    <div class="content index py4 ">
+        
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+  <header>
+    
+    <h1 class="posttitle p-name" itemprop="name headline">
+        AWS Re:Invent 2026: Notes from my sessions
+    </h1>
+
+
+
+    <div class="meta">
+      <span class="author p-author h-card" itemprop="author" itemscope itemtype="http://schema.org/Person">
+        <span class="p-name" itemprop="name">Selcuk Sasoglu</span>
+      </span>
+      
+    <div class="postdate">
+      
+        <time datetime="2026-12-30T11:00:00.000Z" class="dt-published" itemprop="datePublished">2026-12-30</time>
+        
+      
+    </div>
+
+
+      
+
+      
+    <div class="article-tag">
+        <i class="fa-solid fa-tag"></i>
+        <a class="p-category" href="/tags/architecture/" rel="tag">architecture</a>, <a class="p-category" href="/tags/aws/" rel="tag">aws</a>, <a class="p-category" href="/tags/observability/" rel="tag">observability</a>, <a class="p-category" href="/tags/reinvent/" rel="tag">reinvent</a>, <a class="p-category" href="/tags/serverless/" rel="tag">serverless</a>
+    </div>
+
+
+    </div>
+  </header>
+  
+
+  <div class="content e-content" itemprop="articleBody">
+    <p><img src="/images/posts/2026/reinvent-banner.jpg" alt="AWS Re:Invent Banner"></p>
+<p>AWS Re:Invent 2026 is over and in this blog post I would like to go over the sessions I personally joined and I wanted to share with you a short summary of each session and any key takeaways I got from them.</p>
+<p>My session theme, as you will see below, orients around serverless, data, architecture, observability, AI and failure recovery. I also managed to join three Level 500 sessions during AWS Re:Invent and all of them were thought provoking and inspiring. Level 300 session “A leader’s guide to advanced teams models in an agentic world” was also a delight to watch where Amazon shared their experience with hybrid teams of agents and developers.</p>
+<p>I included YouTube recordings where I could match a recording to this year’s event. Enjoy!</p>
+<span id="more"></span>
+
+<h2 id="Serverless-and-data"><a href="#Serverless-and-data" class="headerlink" title="Serverless and data"></a>Serverless and data</h2><h3 id="API315-—-Coding-high-throughput-data-pipelines-with-AWS-Lambda-durable-functions"><a href="#API315-—-Coding-high-throughput-data-pipelines-with-AWS-Lambda-durable-functions" class="headerlink" title="API315 — Coding high-throughput data pipelines with AWS Lambda durable functions"></a>API315 — Coding high-throughput data pipelines with AWS Lambda durable functions</h3><p>This was a good session to refresh my memory on Lambda durable functions. I didn’t have a chance to use Lambda durable functions yet, but I am curious about the progress in this service. In this session, we looked at how to fan out work across parallel operations, bring the results back together and manage concurrency in a data pipeline. Once we had a concrete example from the speakers, we also had a chance to discuss questions from the audience. The most important question was: When would I write the orchestration in a durable function, and when would I use AWS Step Functions? It was helpful to have an actual pipeline in front of us when discussing that choice. The answer was a decision guideline in the following format:</p>
+<ul>
+<li>If you need multiple service integrations and prefer an UI to design your workflow, use AWS Step Functions.</li>
+<li>If your workload needs to make additional calls to external services or wait for a process before continuing and you prefer to stay in code, use Lambda durable functions.</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=API315">Re:Invent catalog link</a></p>
+<iframe
+  src="https://www.youtube.com/embed/Le_BMP2NuAw"
+  title="AWS re:Invent 2026 – Coding high-throughput data pipelines with AWS Lambda durable functions"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h3 id="ARC325-—-Serverless-at-1M-RPS-Lambda-DynamoDB-and-SQS-scaling-lessons"><a href="#ARC325-—-Serverless-at-1M-RPS-Lambda-DynamoDB-and-SQS-scaling-lessons" class="headerlink" title="ARC325 — Serverless at 1M RPS: Lambda, DynamoDB, and SQS scaling lessons"></a>ARC325 — Serverless at 1M RPS: Lambda, DynamoDB, and SQS scaling lessons</h3><p>This session was well organised and a lot of fun (depending on your definition of fun ☺️). We started with a simple architecture: a Lambda function writing to DynamoDB at 100 requests per second. Then we increased the traffic by 10x and asked what would break. We repeated the exercise at each order of magnitude. In each step we asked the questions:</p>
+<ul>
+<li>Where do we hit a limit?</li>
+<li>What needs to change?</li>
+<li>Are there any hard-limits that we should be aware of? How can we workaround these hard-limits?</li>
+</ul>
+<p>This was one of my favorite formats for an architecture session. At each step you could see which assumption from the previous design had stopped holding.</p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=ARC325">Re:Invent catalog</a></p>
+<h3 id="SVS343-—-A-day-in-the-life-of-a-serverless-builder"><a href="#SVS343-—-A-day-in-the-life-of-a-serverless-builder" class="headerlink" title="SVS343 — A day in the life of a serverless builder"></a>SVS343 — A day in the life of a serverless builder</h3><p>Our profession is changing with AI, and this session was more of a Kiro demonstration than a day in the life of a serverless builder. It was nice to see how two engineers are using the same tool in two different approaches.</p>
+<p>The two speakers built the same serverless application side by side. One used the Kiro IDE and the other used Kiro CLI. The plan was to go from scaffolding through deployment and then look at production debugging with OpenTelemetry. Both agents barely got their applications deployed in the time we had, so we ran out of time for the OpenTelemetry part. I noted down the resources that the speakers mentioned to check against my setup.</p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=SVS343">Re:Invent catalog</a></p>
+<iframe
+  src="https://www.youtube.com/embed/6cdMisWTZwQ"
+  title="AWS re:Invent 2026 – A day in the life of a serverless builder"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h3 id="API314-R1-—-A-closer-look-at-AWS-Lambda-durable-functions"><a href="#API314-R1-—-A-closer-look-at-AWS-Lambda-durable-functions" class="headerlink" title="API314-R1 — A closer look at AWS Lambda durable functions"></a>API314-R1 — A closer look at AWS Lambda durable functions</h3><p><a target="_blank" rel="noopener" href="https://edjgeek.com/">Eric Johnson</a> made this session super funny and interactive. We discussed where durable functions can help with multi-step work that needs to resume after a failure, and the audience brought scenarios from their own projects. Some of the best parts of the session came from working through those scenarios together. If you are wondering why I prioritize Chalk Talks, this is a good example.</p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=API314">Re:Invent catalog</a></p>
+<h3 id="DAT403-—-Amazon-Aurora-DSQL-A-developer’s-perspective"><a href="#DAT403-—-Amazon-Aurora-DSQL-A-developer’s-perspective" class="headerlink" title="DAT403 — Amazon Aurora DSQL: A developer’s perspective"></a>DAT403 — Amazon Aurora DSQL: A developer’s perspective</h3><p>I also didn’t have a chance use Aurora DSQL in any of my projects yet, but I am interested in its progress. That’s why I wanted to join this session. Fun fact: The speakers used only their terminal and <code>aws cli</code> throughout the session so don’t be surprised when you watch the recording. There are only a few slides and most of the session is through the terminal.</p>
+<p>In this Code Talk, we built a multi-Region web application with Amazon Aurora DSQL. The speakers went through the choices you make when building the application, how to connect to the database in multiple regions, how to think about optimistic concurrency and how to choose primary keys. I especially appreciated the pointers on analyzing and optimizing queries.</p>
+<p>The session also has a demo where the speakers created a load of 20K req&#x2F;sec on the demo application and then injected a region fault using <a target="_blank" rel="noopener" href="https://aws.amazon.com/fis/">AWS Fault Injection Service</a>. See the video for more details.</p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=DAT403">Re:Invent catalog</a></p>
+<iframe
+  src="https://www.youtube.com/embed/Gg4fsHg77ZY"
+  title="AWS re:Invent 2026 – Amazon Aurora DSQL: A developer&#x27;s perspective"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h3 id="DAT418-SC3-—-Advanced-data-modeling-with-Amazon-DynamoDB"><a href="#DAT418-SC3-—-Advanced-data-modeling-with-Amazon-DynamoDB" class="headerlink" title="DAT418-SC3 — Advanced data modeling with Amazon DynamoDB"></a>DAT418-SC3 — Advanced data modeling with Amazon DynamoDB</h3><p>During this session, we followed the Amazon Fire TV Team’s iterations on <strong>Continue Watching</strong> feature. The access pattern sounds simple. Given a user, fetch what they were previously watching so that you can fill that row on the UI. The interesting part was the discussion around how the team changed what they stored and how they retrieved it, and then hearing where they could take the design to scale reads further.</p>
+<p>The session also covered a different feature: Notifying users when a new show becomes available. These two scenarios started with different questions the application needed to answer, which led to different table designs.</p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=DAT418">Re:Invent catalog</a></p>
+<iframe
+  src="https://www.youtube.com/embed/iTlZkbxq7FU"
+  title="AWS re:Invent 2026 – Advanced data modeling with Amazon DynamoDB"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h2 id="What-happens-during-recovery"><a href="#What-happens-during-recovery" class="headerlink" title="What happens during recovery?"></a>What happens during recovery?</h2><h3 id="INV528-—-State-of-the-art-in-fairness-and-admission-control"><a href="#INV528-—-State-of-the-art-in-fairness-and-admission-control" class="headerlink" title="INV528 — State of the art in fairness and admission control"></a>INV528 — State of the art in fairness and admission control</h3><p>This session by AWS Distinguished Engineer <a target="_blank" rel="noopener" href="https://aws.amazon.com/builders-library/authors/colm-maccarthaigh/">Colm MacCárthaigh</a> was one of the highlights of the week for me. The session was not recorded and I doubt the content could be found anywhere else, a quick web search didn’t show anything so I am glad that I could join this session in person.</p>
+<p>Imagine a system that has capacity again after a failure. How much traffic should you let back in? It is tempting to start at %50. According to the simulations Colm has run, this is actually the worst decision you can make. In one scenario with dependent requests, the load peaked around a 50–60% failure rate because failed requests actually generated more attempts. During a persistent overload, the approach we discussed was to start with a small fraction of traffic, around 1–5%, and ramp up as the system recovered. But we didn’t leave it here, because Colm introduced <strong>Floodgates</strong> later.</p>
+<p>A few key takeaways I noted down were:</p>
+<ul>
+<li><strong>Preserve progress.</strong> If the last step fails, design your system to retry that step only. Colm used a restaurant analogy to explain this further: You wouldn’t start over with the appetizer because something went wrong with dessert.</li>
+<li><strong>Watch for retry amplification.</strong> Three layers that each make up to three attempts to call the underlying layer can turn one request into as many as 27 attempts at the bottom layer. Preserve intermediate results and use backpressure signals so callers know when to slow down.</li>
+<li><strong>Pass along the remaining deadline.</strong> If you start with 60 seconds and spend two, the next layer&#x2F;service should know it has 58 seconds left. Under heavy load we also discussed that LIFO makes more sense than FIFO, particularly if older queued requests are likely past their callers’ deadlines.</li>
+</ul>
+<p>Colm also introduced <strong>Floodgates</strong>, an admission-control design that hashes each customer key to a point on a waterline. A moving waterline determines who gets admitted. A PID (proportional–integral–derivative) controller moves the line based on the observed failure rate to keep the system close to the load it can serve. The hash changes on a five-minute window, with a one-minute transition between old and new positions, so the same customers don’t keep getting blocked.</p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441494940001Gt5u">Re:Invent session</a></p>
+<h3 id="INV523-—-The-mathematics-of-backlogs-Why-your-queue-will-never-drain"><a href="#INV523-—-The-mathematics-of-backlogs-Why-your-queue-will-never-drain" class="headerlink" title="INV523 — The mathematics of backlogs: Why your queue will never drain"></a>INV523 — The mathematics of backlogs: Why your queue will never drain</h3><p>This one felt almost like a calculus session. We went through the math of draining a queue after a failure. During an underlying service downtime, buffer queues are being filled and the requests accumulate. Getting consumers back online is one milestone, but we also need to catch up with the accumulated work.  To catch up, we need enough capacity to process the new arrivals and still have something left over for the backlog.</p>
+<p>The session also showed what happens when clients retry together and how jitter spreads those retries out.</p>
+<p>If you want to know when a system will recover, you need to account for the work it’s still accepting, the accumulated work during downtime and the extra work retries create.</p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=INV523">Re:Invent catalog</a></p>
+<h2 id="Observability-and-release-management"><a href="#Observability-and-release-management" class="headerlink" title="Observability and release management"></a>Observability and release management</h2><h3 id="COP340-—-Best-practices-for-building-an-observability-strategy-in-the-age-of-AI"><a href="#COP340-—-Best-practices-for-building-an-observability-strategy-in-the-age-of-AI" class="headerlink" title="COP340 — Best practices for building an observability strategy in the age of AI"></a>COP340 — Best practices for building an observability strategy in the age of AI</h3><p>We talked about what an observability strategy needs to cover as agents become part of the applications we operate. The highlight for me was Amazon CloudWatch Omni. We saw how you can ask questions about the traces you’ve collected and how Omni works with AWS DevOps Agent to investigate an issue. </p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=COP340">Re:Invent catalog</a></p>
+<h3 id="COP406-—-Rethink-release-management-for-the-agentic-coding-era"><a href="#COP406-—-Rethink-release-management-for-the-agentic-coding-era" class="headerlink" title="COP406 — Rethink release management for the agentic coding era"></a>COP406 — Rethink release management for the agentic coding era</h3><p>The speakers showed AWS DevOps Agent reviewing a proposed change before deployment. It could check the change against the infrastructure already running on production and use information about service health and dependencies to flag risks. The demo also covered working across multiple repositories and AWS accounts, which is much closer to the setup we have.</p>
+<p>This is something I’d like to investigate with our Cloud Center of Excellence (CCoE). Can we give our DevOps Teams feedback about production risk while they can still act on it in the pull request?</p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=COP406">Re:Invent catalog</a></p>
+<iframe
+  src="https://www.youtube.com/embed/0tnL8P-WgB4"
+  title="AWS re:Invent 2026 – Rethink release management for the agentic coding era"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h3 id="COM328-—-Autonomous-remediation-with-OpenTelemetry-and-AWS-DevOps-Agent"><a href="#COM328-—-Autonomous-remediation-with-OpenTelemetry-and-AWS-DevOps-Agent" class="headerlink" title="COM328 — Autonomous remediation with OpenTelemetry and AWS DevOps Agent"></a>COM328 — Autonomous remediation with OpenTelemetry and AWS DevOps Agent</h3><p>This session looked at what happens once something goes wrong on production. The speakers used OpenTelemetry data to give AWS DevOps Agent evidence it could follow through an investigation and use the information to prepare a fix. My takeaway was simple: Consistent traces give the agent a much better chance of piecing together where an issue started.</p>
+<p>I kept seeing OpenTelemetry across the AWS sessions and demos throughout the week. It was good to see a concrete example of what you can do with the traces once your services are emitting them.</p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=COM328">Re:Invent catalog</a></p>
+<iframe
+  src="https://www.youtube.com/embed/_K3RS6qQj6Y"
+  title="AWS re:Invent 2026 – Autonomous remediation with OpenTelemetry and AWS DevOps Agent"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h2 id="Building-with-agents"><a href="#Building-with-agents" class="headerlink" title="Building with agents"></a>Building with agents</h2><h3 id="DVT336-—-The-AWS-CLI-in-an-agentic-world-Less-tokens-more-done"><a href="#DVT336-—-The-AWS-CLI-in-an-agentic-world-Less-tokens-more-done" class="headerlink" title="DVT336 — The AWS CLI in an agentic world: Less tokens, more done"></a>DVT336 — The AWS CLI in an agentic world: Less tokens, more done</h3><p>The AWS CLI team looked at how agents use AWS APIs and ran benchmarks to see where they could reduce token usage. We saw <a target="_blank" rel="noopener" href="https://github.com/aws-bench/aws-bench"><code>aws-bench</code></a>, an S3 download demo with Python vs Rust implementations and a comparison of the AWS CLI and the AWS MCP Server from an agent’s point of view. The speakers also mentioned <a target="_blank" rel="noopener" href="https://smithy.io/">Smithy</a> (underlying interface definition language used for building aws-cli) and the work to move parts of the CLI from Python to Rust as they revisit its architecture.</p>
+<p>The AWS MCP proxy can expose multiple AWS profiles, and <code>AWS_MCP_PROXY_PROFILES</code> environment variable is one way to configure them.</p>
+<p>The speakers shared when to use AWS MCP vs AWS CLI:</p>
+<p><strong>Use the AWS MCP Server when…</strong></p>
+<ul>
+<li>You need to limit the agent to a narrower set of actions than the developer’s credentials allow.</li>
+<li>You need audit logs that distinguish human actions from agent actions.</li>
+<li>You want to keep filesystem and shell access off limits to the agent.</li>
+<li>Your client has no shell tool.</li>
+</ul>
+<p><strong>Use the AWS CLI when…</strong></p>
+<ul>
+<li>You have dedicated credentials for the agent, scoped to the permissions it needs.</li>
+<li>Your audit requirements allow human and agent actions to be logged together.</li>
+<li>You’re comfortable giving the agent access to the filesystem, shell, and web search.</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=DVT336">Re:Invent catalog</a></p>
+<iframe
+  src="https://www.youtube.com/embed/kNgUIOF_C5g"
+  title="AWS re:Invent 2026 – The AWS CLI in an agentic world: Less tokens, more done"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h3 id="ARC323-—-Deterministic-meets-probabilistic-Patterns-for-reliable-AI-integration"><a href="#ARC323-—-Deterministic-meets-probabilistic-Patterns-for-reliable-AI-integration" class="headerlink" title="ARC323 — Deterministic meets probabilistic: Patterns for reliable AI integration"></a>ARC323 — Deterministic meets probabilistic: Patterns for reliable AI integration</h3><p>In this Chalk Talk, speakers showcased 2 scenarios where decisions matter to get the most reliable output from AI integrations.</p>
+<p>The core of the talk mentions the following:</p>
+<ul>
+<li>Decrease uncertainty for the AI Agents to get repeatable results consistently from their output.</li>
+<li>Make the correct judgement to use workflows instead of agentic flows where the solution requires a static route.</li>
+<li>Limit the AI Agent’s access only to what’s required to prevent unexpected tool executions. Many options were discussed on how to do this, such as limits through one time tokens, access policies.</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=ARC323">Re:Invent catalog</a></p>
+<h3 id="SNR303-—-A-leader’s-guide-to-advanced-teams-models-in-an-agentic-world"><a href="#SNR303-—-A-leader’s-guide-to-advanced-teams-models-in-an-agentic-world" class="headerlink" title="SNR303 — A leader’s guide to advanced teams models in an agentic world"></a>SNR303 — A leader’s guide to advanced teams models in an agentic world</h3><p>I have actually sent this one to my team and we should definitely share it with Engineering Managers throughout our organisation. In this session Amazon shared experiments with people and agents working together and how that is changing its two-pizza teams. The PR&#x2F;FAQ (press release and frequently asked questions) came up and now they are accompanied with prototypes. Amazon’s teams can now attach a working prototype to make the intent easier to see. It is cheaper to make something you can directly show the direction and intention.</p>
+<p>With the hybrid teams where agents and humans work together:</p>
+<ul>
+<li>The bottleneck moves to deciding and reviewing,</li>
+<li>Team knowledge needs to be written down,</li>
+<li>Dependencies between teams must become more visible,<br><em>&amp;</em> Smaller teams still need help to cover on-call.</li>
+</ul>
+<p>This session was recorded so I highly recommend that you watch it.</p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=SNR303">Re:Invent catalog</a></p>
+<iframe
+  src="https://www.youtube.com/embed/DB3HQlr18UU"
+  title="AWS re:Invent 2026 – A leader&#x27;s guide to advanced teams models in an agentic world"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h3 id="IND352-R1-—-Gotta-detect-‘em-all-Finding-rogue-devices-with-Amazon-Bedrock"><a href="#IND352-R1-—-Gotta-detect-‘em-all-Finding-rogue-devices-with-Amazon-Bedrock" class="headerlink" title="IND352-R1 — Gotta detect ‘em all: Finding rogue devices with Amazon Bedrock"></a>IND352-R1 — Gotta detect ‘em all: Finding rogue devices with Amazon Bedrock</h3><p>In this session we got was a guided workshop with a fictional scenario, a slick UI and a chance to create Strands Agents with Amazon Bedrock. Most of my time went into copying commands from the lab instructions into the AWS Console, and the slick UI hid the parts I wanted to understand. This was the session that made me change my preferences for the rest of the week. I wanted more time in talks instead of Builder’s Sessions.</p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=IND352">Re:Invent catalog</a></p>
+<h2 id="A-detour-into-robotics"><a href="#A-detour-into-robotics" class="headerlink" title="A detour into robotics"></a>A detour into robotics</h2><h3 id="INV527-—-World-models-for-indoor-robots-What-breaks-and-why"><a href="#INV527-—-World-models-for-indoor-robots-What-breaks-and-why" class="headerlink" title="INV527 — World models for indoor robots: What breaks and why?"></a>INV527 — World models for indoor robots: What breaks and why?</h3><p>This was an inspiring talk about a robot already working in USA hospitals. The team walked through what broke when they took their models into real environments. They started with 2D lidar, iterated on that setup, and eventually moved to 3D lidar when they saw what the 2D view was missing. The end result they showed was a voxel-based representation of the space immediately around the robot that it could use to make decisions as it moved.</p>
+<p>The best part for me was seeing the steps between the first and last versions. Each iteration gave the team something more concrete to work with when they had to decide what to change next.</p>
+<p><a target="_blank" rel="noopener" href="https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog/session/1780441494886001G2fr">Re:Invent session</a></p>
+<h2 id="Keynotes"><a href="#Keynotes" class="headerlink" title="Keynotes"></a>Keynotes</h2><p>Keynotes are of course highlights of new features and services and I attended CEO Keynote and Developer Keynote. If you are interested in other topics, you can also take a look at they other keynotes. I will put the links below.</p>
+<h3 id="CEO-Keynote"><a href="#CEO-Keynote" class="headerlink" title="CEO Keynote"></a>CEO Keynote</h3><iframe
+  src="https://www.youtube.com/embed/Q4zmoZfJdEs"
+  title="AWS re:Invent 2026 – CEO Keynote"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h3 id="Developer-Keynote"><a href="#Developer-Keynote" class="headerlink" title="Developer Keynote"></a>Developer Keynote</h3><iframe
+  src="https://www.youtube.com/embed/4AiKCcx825g"
+  title="AWS re:Invent 2026 – Developer Keynote"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h3 id="Data-AI-Keynote"><a href="#Data-AI-Keynote" class="headerlink" title="Data &amp; AI Keynote"></a>Data &amp; AI Keynote</h3><iframe
+  src="https://www.youtube.com/embed/z8R2Bu9C7y8"
+  title="AWS re:Invent 2026 – Data &amp; AI Keynote"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h3 id="Partner-Keynote"><a href="#Partner-Keynote" class="headerlink" title="Partner Keynote"></a>Partner Keynote</h3><iframe
+  src="https://www.youtube.com/embed/lphJhplchWQ"
+  title="AWS re:Invent 2026 – Partner Keynote"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h3 id="Technical-Innovations-Keynote"><a href="#Technical-Innovations-Keynote" class="headerlink" title="Technical Innovations Keynote"></a>Technical Innovations Keynote</h3><iframe
+  src="https://www.youtube.com/embed/0wajYQ2eZGA"
+  title="AWS re:Invent 2026 – Technical Innovations Keynote"
+  style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0;"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+<h2 id="Final-thoughts"><a href="#Final-thoughts" class="headerlink" title="Final thoughts"></a>Final thoughts</h2><p>I am glad that I had a chance to attend to AWS Re:Invent 2026 in Las Vegas. Seeing so many people and their enthusiasm to build was inspiring. I came back home with a lot of things that I want to try out myself. If you are also planning to attend AWS Re:Invent, check out <a target="_blank" rel="noopener" href="https://www.selcuksasoglu.com/2026/12/17/how-to-prepare-for-reinvent/#Practical-information-during-AWS-Re-Invent">my guide on how to prepare.</a></p>
+<p>Happy coding!</p>
+
+  </div>
+</article>
+
+    <div class="blog-post-comments">
+        <div id="disqus_thread">
+            <noscript>Please enable JavaScript to view the comments.</noscript>
+        </div>
+    </div>
+
+
+
+        
+          <div id="footer-post-container">
+  <div id="footer-post">
+
+    <div id="nav-footer" style="display: none">
+      <ul>
+        
+          <li><a href="/">Home</a></li>
+        
+          <li><a href="/speaking/">Speaking</a></li>
+        
+          <li><a href="/about/">About</a></li>
+        
+          <li><a href="/archives/">Writing</a></li>
+        
+          <li><a target="_blank" rel="noopener" href="https://github.com/ssasoglu">Projects</a></li>
+        
+      </ul>
+    </div>
+
+    
+    
+      <div id="toc-footer" style="display: none">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Serverless-and-data"><span class="toc-number">1.</span> <span class="toc-text">Serverless and data</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#API315-%E2%80%94-Coding-high-throughput-data-pipelines-with-AWS-Lambda-durable-functions"><span class="toc-number">1.1.</span> <span class="toc-text">API315 — Coding high-throughput data pipelines with AWS Lambda durable functions</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ARC325-%E2%80%94-Serverless-at-1M-RPS-Lambda-DynamoDB-and-SQS-scaling-lessons"><span class="toc-number">1.2.</span> <span class="toc-text">ARC325 — Serverless at 1M RPS: Lambda, DynamoDB, and SQS scaling lessons</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#SVS343-%E2%80%94-A-day-in-the-life-of-a-serverless-builder"><span class="toc-number">1.3.</span> <span class="toc-text">SVS343 — A day in the life of a serverless builder</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#API314-R1-%E2%80%94-A-closer-look-at-AWS-Lambda-durable-functions"><span class="toc-number">1.4.</span> <span class="toc-text">API314-R1 — A closer look at AWS Lambda durable functions</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#DAT403-%E2%80%94-Amazon-Aurora-DSQL-A-developer%E2%80%99s-perspective"><span class="toc-number">1.5.</span> <span class="toc-text">DAT403 — Amazon Aurora DSQL: A developer’s perspective</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#DAT418-SC3-%E2%80%94-Advanced-data-modeling-with-Amazon-DynamoDB"><span class="toc-number">1.6.</span> <span class="toc-text">DAT418-SC3 — Advanced data modeling with Amazon DynamoDB</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#What-happens-during-recovery"><span class="toc-number">2.</span> <span class="toc-text">What happens during recovery?</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#INV528-%E2%80%94-State-of-the-art-in-fairness-and-admission-control"><span class="toc-number">2.1.</span> <span class="toc-text">INV528 — State of the art in fairness and admission control</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#INV523-%E2%80%94-The-mathematics-of-backlogs-Why-your-queue-will-never-drain"><span class="toc-number">2.2.</span> <span class="toc-text">INV523 — The mathematics of backlogs: Why your queue will never drain</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Observability-and-release-management"><span class="toc-number">3.</span> <span class="toc-text">Observability and release management</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#COP340-%E2%80%94-Best-practices-for-building-an-observability-strategy-in-the-age-of-AI"><span class="toc-number">3.1.</span> <span class="toc-text">COP340 — Best practices for building an observability strategy in the age of AI</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#COP406-%E2%80%94-Rethink-release-management-for-the-agentic-coding-era"><span class="toc-number">3.2.</span> <span class="toc-text">COP406 — Rethink release management for the agentic coding era</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#COM328-%E2%80%94-Autonomous-remediation-with-OpenTelemetry-and-AWS-DevOps-Agent"><span class="toc-number">3.3.</span> <span class="toc-text">COM328 — Autonomous remediation with OpenTelemetry and AWS DevOps Agent</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Building-with-agents"><span class="toc-number">4.</span> <span class="toc-text">Building with agents</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#DVT336-%E2%80%94-The-AWS-CLI-in-an-agentic-world-Less-tokens-more-done"><span class="toc-number">4.1.</span> <span class="toc-text">DVT336 — The AWS CLI in an agentic world: Less tokens, more done</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ARC323-%E2%80%94-Deterministic-meets-probabilistic-Patterns-for-reliable-AI-integration"><span class="toc-number">4.2.</span> <span class="toc-text">ARC323 — Deterministic meets probabilistic: Patterns for reliable AI integration</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#SNR303-%E2%80%94-A-leader%E2%80%99s-guide-to-advanced-teams-models-in-an-agentic-world"><span class="toc-number">4.3.</span> <span class="toc-text">SNR303 — A leader’s guide to advanced teams models in an agentic world</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#IND352-R1-%E2%80%94-Gotta-detect-%E2%80%98em-all-Finding-rogue-devices-with-Amazon-Bedrock"><span class="toc-number">4.4.</span> <span class="toc-text">IND352-R1 — Gotta detect ‘em all: Finding rogue devices with Amazon Bedrock</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#A-detour-into-robotics"><span class="toc-number">5.</span> <span class="toc-text">A detour into robotics</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#INV527-%E2%80%94-World-models-for-indoor-robots-What-breaks-and-why"><span class="toc-number">5.1.</span> <span class="toc-text">INV527 — World models for indoor robots: What breaks and why?</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Keynotes"><span class="toc-number">6.</span> <span class="toc-text">Keynotes</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#CEO-Keynote"><span class="toc-number">6.1.</span> <span class="toc-text">CEO Keynote</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Developer-Keynote"><span class="toc-number">6.2.</span> <span class="toc-text">Developer Keynote</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Data-AI-Keynote"><span class="toc-number">6.3.</span> <span class="toc-text">Data &amp; AI Keynote</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Partner-Keynote"><span class="toc-number">6.4.</span> <span class="toc-text">Partner Keynote</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Technical-Innovations-Keynote"><span class="toc-number">6.5.</span> <span class="toc-text">Technical Innovations Keynote</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Final-thoughts"><span class="toc-number">7.</span> <span class="toc-text">Final thoughts</span></a></li></ol>
+      </div>
+    
+
+    <div id="share-footer" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&text=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&title=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&is_video=false&description=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=AWS Re:Invent 2026: Notes from my sessions&body=Check out this article: https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&title=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&title=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&title=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&title=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&name=AWS Re:Invent 2026: Notes from my sessions&description=&lt;p&gt;&lt;img src=&#34;/images/posts/2026/reinvent-banner.jpg&#34; alt=&#34;AWS Re:Invent Banner&#34;&gt;&lt;/p&gt;
+&lt;p&gt;AWS Re:Invent 2026 is over and in this blog post I would like to go over the sessions I personally joined and I wanted to share with you a short summary of each session and any key takeaways I got from them.&lt;/p&gt;
+&lt;p&gt;My session theme, as you will see below, orients around serverless, data, architecture, observability, AI and failure recovery. I also managed to join three Level 500 sessions during AWS Re:Invent and all of them were thought provoking and inspiring. Level 300 session “A leader’s guide to advanced teams models in an agentic world” was also a delight to watch where Amazon shared their experience with hybrid teams of agents and developers.&lt;/p&gt;
+&lt;p&gt;I included YouTube recordings where I could match a recording to this year’s event. Enjoy!&lt;/p&gt;"><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://selcuksasoglu.com/2026/12/30/aws-reinvent-2026-session-notes/&t=AWS Re:Invent 2026: Notes from my sessions"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+
+    <div id="actions-footer">
+        <a id="menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        
+          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
+        
+        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</a>
+        <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> Top</a>
+    </div>
+
+  </div>
+</div>
+
+        
+        <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy;
+    
+    
+    2014-2026
+    Selcuk Sasoglu
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+        <!--
+       --><li><a href="/">Home</a></li><!--
+     --><!--
+       --><li><a href="/speaking/">Speaking</a></li><!--
+     --><!--
+       --><li><a href="/about/">About</a></li><!--
+     --><!--
+       --><li><a href="/archives/">Writing</a></li><!--
+     --><!--
+       --><li><a target="_blank" rel="noopener" href="https://github.com/ssasoglu">Projects</a></li><!--
+     -->
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+    </div>
+    <!-- styles -->
+
+
+
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+
+
+    <!-- jquery -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.8.0/jquery.min.js" crossorigin="anonymous"></script>
+
+
+
+
+<!-- clipboard -->
+
+  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.11/clipboard.min.js" crossorigin="anonymous"></script>
+  
+  <script type="text/javascript">
+  $(function() {
+    // copy-btn HTML
+    var btn = "<span class=\"btn-copy tooltipped tooltipped-sw\" aria-label=\"Copy to clipboard!\">";
+    btn += '<i class="fa-regular fa-clone"></i>';
+    btn += '</span>';
+    // mount it!
+    $(".highlight table").before(btn);
+    var clip = new ClipboardJS('.btn-copy', {
+      text: function(trigger) {
+        return Array.from(trigger.nextElementSibling.querySelectorAll('.code')).reduce((str,it)=>str+it.innerText+'\n','')
+      }
+    });
+    clip.on('success', function(e) {
+      e.trigger.setAttribute('aria-label', "Copied!");
+      e.clearSelection();
+    })
+  })
+  </script>
+
+
+<script src="/js/main.js"></script>
+
+<!-- search -->
+
+<!-- Baidu Analytics -->
+
+<!-- Cloudflare Analytics -->
+
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9112ad25ff1c47ba8fa90bea13ceeff2"}'></script>
+
+<!-- Disqus Comments -->
+
+    <script type="text/javascript">
+        var disqus_shortname = 'selcuksasoglu';
+
+        (function(){
+            var dsq = document.createElement('script');
+            dsq.type = 'text/javascript';
+            dsq.async = true;
+            dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        }());
+    </script>
+
+<!-- utterances Comments -->
+
+</body>
+</html>
